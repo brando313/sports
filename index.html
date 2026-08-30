@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B1015; --panel:#141C25; --ink:#EEF4FA; --dim:#93A5B6; --faint:#4A5B6B; --hair:#22303D;
+  --blue:#4D9BFF; --green:#31D07A; --amber:#FFA23B;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding:calc(28px + env(safe-area-inset-top,0px)) 22px calc(36px + env(safe-area-inset-bottom,0px))}
+main{max-width:760px;margin:0 auto}
+
+h1{font-family:"Archivo",system-ui,sans-serif;font-weight:900;letter-spacing:-.02em;
+  font-size:clamp(38px,7vw,58px);line-height:.95;text-transform:uppercase;margin:0 0 8px}
+#sub{color:var(--dim);font-size:15.5px;line-height:1.45;margin:0 0 30px;max-width:44ch}
+
+.grp{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.grp:first-of-type{margin-top:0}
+.grp:after{content:"";flex:1;height:1px;background:var(--hair)}
+.grp.c-blue{color:var(--blue)} .grp.c-amber{color:var(--amber)} .grp.c-green{color:var(--green)}
+
+.cards{display:grid;gap:10px}
+a.card{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);
+  background:var(--panel);border:1px solid var(--hair);border-radius:14px;
+  padding:16px 18px;min-height:72px;border-left-width:4px}
+a.card:active{transform:scale(.985)}
+@media (hover:hover){ a.card:hover{border-color:var(--faint);background:#182230} }
+a.card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.c-blue a.card, a.card.c-blue{border-left-color:var(--blue)}
+a.card.c-amber{border-left-color:var(--amber)}
+a.card.c-green{border-left-color:var(--green)}
+
+.card b{display:block;font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:17px;
+  letter-spacing:.01em;text-transform:uppercase;margin:0 0 3px}
+.card span{display:block;color:var(--dim);font-size:13.5px;line-height:1.4}
+.card .txt{flex:1 1 auto;min-width:0}
+.card svg{flex:0 0 auto;width:18px;height:18px;fill:none;stroke:var(--faint);
+  stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+
+<main>
+  <h1>Training</h1>
+  <p id="sub">Every session and tool in one place. Tap a card to start.</p>
+
+  <div class="grp c-blue">Off-ice workouts</div>
+  <div class="cards">
+    <a class="card c-blue" href="https://brando313.github.io/strength/">
+      <div class="txt"><b>Strength Circuit</b>
+      <span>The six-block strength workout with animated form guides and left and right leg tracking.</span></div>
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="card c-blue" href="https://brando313.github.io/speed/">
+      <div class="txt"><b>Hockey Speed Session</b>
+      <span>Off-ice speed and explosiveness, warm up through the drills.</span></div>
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="card c-blue" href="https://brando313.github.io/allsport/">
+      <div class="txt"><b>All-Sport 30</b>
+      <span>Thirty minutes of everything hockey doesn't train. The games shuffle every time.</span></div>
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+
+  <div class="grp c-amber">Shooting</div>
+  <div class="cards">
+    <a class="card c-amber" href="https://brando313.github.io/shots/">
+      <div class="txt"><b>Shooting Routine</b>
+      <span>The shooting routine with a running shot count.</span></div>
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="card c-amber" href="https://brando313.github.io/shootertutor/">
+      <div class="txt"><b>Shot Lab</b>
+      <span>Camera shot detection and mechanics. Prototype, phone in landscape.</span></div>
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+
+  <div class="grp c-green">Stickhandling</div>
+  <div class="cards">
+    <a class="card c-green" href="https://brando313.github.io/eyesup/">
+      <div class="txt"><b>Heads Up Trainer</b>
+      <span>Stickhandle with your eyes off the puck. Face tracking keeps the score.</span></div>
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="card c-green" href="https://brando313.github.io/superdeker/">
+      <div class="txt"><b>Stick Handling Scores</b>
+      <span>The score sheet for ten-round stickhandling sessions.</span></div>
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</main>
+</html>
