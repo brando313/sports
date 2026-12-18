@@ -11,7 +11,7 @@
 <style>
 :root{
   --bg:#0B1015; --panel:#141C25; --ink:#EEF4FA; --dim:#93A5B6; --faint:#4A5B6B; --hair:#22303D;
-  --blue:#4D9BFF; --green:#31D07A; --amber:#FFA23B;
+  --blue:#4D9BFF; --green:#31D07A; --amber:#FFA23B; --purple:#B48CFF;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
@@ -29,7 +29,7 @@ h1{font-family:"Archivo",system-ui,sans-serif;font-weight:900;letter-spacing:-.0
   text-transform:uppercase;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
 .grp:first-of-type{margin-top:0}
 .grp:after{content:"";flex:1;height:1px;background:var(--hair)}
-.grp.c-blue{color:var(--blue)} .grp.c-amber{color:var(--amber)} .grp.c-green{color:var(--green)}
+.grp.c-blue{color:var(--blue)} .grp.c-amber{color:var(--amber)} .grp.c-green{color:var(--green)} .grp.c-purple{color:var(--purple)}
 
 .cards{display:grid;gap:10px}
 a.card{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);
@@ -41,6 +41,7 @@ a.card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .c-blue a.card, a.card.c-blue{border-left-color:var(--blue)}
 a.card.c-amber{border-left-color:var(--amber)}
 a.card.c-green{border-left-color:var(--green)}
+a.card.c-purple{border-left-color:var(--purple)}
 
 .card b{display:block;font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-size:17px;
   letter-spacing:.01em;text-transform:uppercase;margin:0 0 3px}
@@ -91,6 +92,14 @@ a.card.c-green{border-left-color:var(--green)}
     <a class="card c-green" href="https://brando313.github.io/superdeker/">
       <div class="txt"><b>Stick Handling Scores</b>
       <span>The score sheet for ten-round stickhandling sessions.</span></div>
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+
+  <div class="grp c-purple">HockeyIQ</div>
+  <div class="cards">
+    <a class="card c-purple" href="https://brando313.github.io/goals/">
+      <div class="txt"><b>Goalie Reads</b>
+      <span>Read the goalie, then shoot or deke. Seven reads, one rule each, with a coach debrief after every rep.</span></div>
       <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
   </div>
 </main>
