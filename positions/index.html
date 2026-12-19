@@ -554,7 +554,7 @@ function build3D(){
   const dest=new THREE.Group();
   const dring=new THREE.Mesh(new THREE.RingGeometry(2.2,3.1,40),new THREE.MeshBasicMaterial({color:0x45d483,transparent:true,opacity:.95,side:THREE.DoubleSide,depthWrite:false}));dring.rotation.x=-Math.PI/2;dring.position.y=.06;dest.add(dring);
   const dfill=new THREE.Mesh(new THREE.CircleGeometry(2.2,40),new THREE.MeshBasicMaterial({color:0x45d483,transparent:true,opacity:.25,side:THREE.DoubleSide,depthWrite:false}));dfill.rotation.x=-Math.PI/2;dfill.position.y=.05;dest.add(dfill);
-  const beam=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,9,28,1,true),new THREE.MeshBasicMaterial({color:0x45d483,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));beam.position.y=4.5;dest.add(beam);dest.userData.beam=beam;
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,6,28,1,true),new THREE.MeshBasicMaterial({color:0x45d483,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));beam.position.y=3;dest.add(beam);dest.userData.beam=beam;
   const dlabel=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex("GO HERE","#45d483","#06311a"),depthTest:false,transparent:true}));dlabel.userData.wide=true;dlabel.position.y=10.5;dlabel.renderOrder=11;dest.add(dlabel);
   dest.visible=false;scene.add(dest);
   const pathMat=new THREE.LineDashedMaterial({color:0x45d483,dashSize:1.6,gapSize:1.1,linewidth:2});
@@ -788,7 +788,7 @@ function frame(now){
   const tgt=GS.play.frames[Math.min(3,GS.k+1)].us[GS.pos];
   T.dest.visible=show;T.path.visible=show;
   if(show){T.dest.position.copy(W3(tgt[0],tgt[1],0));const p=1+.06*Math.sin(now/180);T.dring.scale.set(p,p,p);
-    const d=Math.hypot(tgt[0]-me[0],tgt[1]-me[1]);T.dest.userData.beam.material.opacity=d<10?0:d<22?.16*(d-10)/12:.16;T.dlabel.visible=d>6;const sc=Math.max(3,Math.min(10,d*.09));T.dlabel.scale.set(sc*2,sc/2,1);T.dlabel.position.y=9+sc*.3;
+    const d=Math.hypot(tgt[0]-me[0],tgt[1]-me[1]);T.dest.userData.beam.material.opacity=d<10?0:d<22?.16*(d-10)/12:.16;T.dlabel.visible=d>6;const sc=Math.max(3,Math.min(10,d*.09));T.dlabel.scale.set(sc*2,sc/2,1);T.dlabel.position.y=6+sc*.22;
     T.pathGeo.setFromPoints([W3(me[0],me[1],.08),W3(tgt[0],tgt[1],.08)]);T.path.computeLineDistances()}
   /* camera at your eyes, looking at the puck */
   const lt=lookTarget(s);
