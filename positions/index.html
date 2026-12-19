@@ -89,7 +89,7 @@ input[type=text]{font:inherit;font-size:20px;padding:12px 14px;border-radius:12p
 .confirm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
 /* game */
 #game{padding:0;overflow:hidden;background:#05080f}
-#fpv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#fpv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-touch-callout:none}
 .gtop{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));background:linear-gradient(#05080fcc,#05080f00);pointer-events:none}
 .gtop>*{pointer-events:auto}
 .gtitle{flex:1;min-width:0}
@@ -112,7 +112,7 @@ input[type=text]{font:inherit;font-size:20px;padding:12px 14px;border-radius:12p
 #edgeArrow[data-side=down]{left:50%;transform:translateX(-50%);top:auto;bottom:calc(var(--panelH,300px) + 16px);animation:none}
 @keyframes nudge{50%{opacity:.75}}
 #lookHint{top:calc(max(10px,env(safe-area-inset-top,0px)) + 76px)}
-#panel{position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));background:#0c1424ee;border:1px solid #ffffff22;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;max-width:1180px;margin:0 auto;box-shadow:0 8px 30px #000a}
+#panel{position:absolute;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));background:#0c1424ee;border:1px solid #ffffff22;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;max-width:1180px;margin:0 auto;box-shadow:0 8px 30px #000a;max-height:calc(100% - 76px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 #panel.min .qtext{font-size:18px}
 .qtext{font-size:clamp(19px,2.3vw,25px);font-weight:700;line-height:1.3}
 .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -144,6 +144,9 @@ input[type=text]{font:inherit;font-size:20px;padding:12px 14px;border-radius:12p
 .ritem .rq{color:var(--muted);font-size:15px}
 .ritem .rp{display:flex;gap:10px;align-items:center;font-weight:700}
 .ritem .rb{font-size:15px;color:var(--best)}
+#game.no3d #pipWrap{left:0;right:0;margin:0 auto;width:min(92vw,760px,calc((100vh - var(--panelH,300px) - 90px)*1.27));top:70px;bottom:auto}
+#game.no3d #panel{right:max(12px,env(safe-area-inset-right,0px))}
+#game.no3d #lookHint{display:none}
 @media (orientation:portrait){
   .choices{grid-template-columns:1fr}
   .choice{min-height:60px}
@@ -156,6 +159,7 @@ input[type=text]{font:inherit;font-size:20px;padding:12px 14px;border-radius:12p
   .choice .k{width:28px;height:28px}
   #panel{right:calc(max(12px,env(safe-area-inset-right,0px)) + min(28vw,340px) + 12px);max-width:none;margin:0}
   #pipWrap{top:auto;bottom:max(12px,env(safe-area-inset-bottom,0px))}
+  #pipWrap.big{top:calc(max(10px,env(safe-area-inset-top,0px)) + 64px);bottom:auto;width:min(50vw,640px)}
   #edgeArrow[data-side=right]{top:34%;bottom:auto}
 }
 @media (max-height:600px){
@@ -258,7 +262,7 @@ input[type=text]{font:inherit;font-size:20px;padding:12px 14px;border-radius:12p
     <button class="iconbtn" id="gVoice" aria-label="Read out loud">&#128266;</button>
   </div>
   <div id="pipWrap" role="button" aria-label="Map of the ice. Tap to make it bigger or smaller."><canvas id="pip"></canvas><span class="piplabel">Map</span></div>
-  <div class="hint" id="lookHint">Drag the ice to look around</div>
+  <div class="hint" id="lookHint">Drag the ice to look around. Double-tap to look back.</div>
   <div id="edgeArrow" hidden></div>
   <div id="panel"></div>
 </section>
@@ -399,7 +403,11 @@ $("#removeYes").onclick=()=>{DB.profiles=DB.profiles.filter(p=>p!==PR);save();PR
 const EYE=4.9;            /* eye height in feet for a 10 to 12 year old on skates */
 const W3=(x,y,h)=>new THREE.Vector3(x,h||0,-y);   /* rink (x,y) to 3D: right is -y */
 let T3=null;
-function three(){ if(T3) return T3; T3=build3D(); return T3; }
+function three(){ if(T3) return T3;
+  try{T3=build3D()}catch(e){
+    /* no 3D on this device: keep the map and the questions working */
+    T3={failed:true};$("#fpv").style.display="none";$("#game").classList.add("no3d")}
+  return T3; }
 
 function cTex(w,h,fn){const c=document.createElement("canvas");c.width=w;c.height=h;fn(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=8;t.encoding=THREE.sRGBEncoding;return t}
 function rinkPath(g,S,ox,oy,pad){ /* rounded rectangle of the boards in texture space */
@@ -701,11 +709,12 @@ document.addEventListener("keydown",e=>{
 $("#gBack").onclick=()=>{stopVoice();openPlays()};
 $("#gVoice").onclick=()=>{DB.voice=DB.voice===false;save();renderTop();if(DB.voice===false)stopVoice()};
 $("#pipWrap").onclick=()=>{$("#pipWrap").classList.toggle("big");sizeAll()};
+$("#pipWrap").addEventListener("transitionend",()=>sizeAll());
 
 /* ---------- drag to look around ---------- */
 (function(){
   const cv=$("#fpv");let drag=null;
-  cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,yaw:GS?GS.yaw:0};cv.setPointerCapture(e.pointerId);$("#lookHint").style.opacity=0});
+  let lastTap=0;cv.addEventListener("pointerdown",e=>{const t=performance.now();if(t-lastTap<320&&GS){GS.yaw=0;lastTap=0}else lastTap=t;drag={x:e.clientX,yaw:GS?GS.yaw:0};cv.setPointerCapture(e.pointerId);$("#lookHint").style.opacity=0});
   cv.addEventListener("pointermove",e=>{if(!drag||!GS)return;GS.yaw=Math.max(-1.4,Math.min(1.4,drag.yaw+(e.clientX-drag.x)/cv.clientWidth*2.2))});
   const up=()=>{drag=null};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
   cv.addEventListener("dblclick",()=>{if(GS)GS.yaw=0});
@@ -713,17 +722,15 @@ $("#pipWrap").onclick=()=>{$("#pipWrap").classList.toggle("big");sizeAll()};
 
 /* ================= drawing ================= */
 let raf=0;
+const REDUCED=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
 function startLoop(){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
 function stopLoop(){cancelAnimationFrame(raf);raf=0}
 function sizeAll(){
   if(!T3) return;
-  const cv=$("#fpv"),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h) return;
-  T3.renderer.setSize(w,h,false);
-  applyView(true);
   const pw=$("#pipWrap").clientWidth,d=Math.min(2,window.devicePixelRatio||1),pip=$("#pip");
-  const zone=GS&&GS.play.zone==="Their zone"?1:-1;
-  const ph=Math.round(pw*85/108);
-  pip.width=Math.round(pw*d);pip.height=Math.round(ph*d);pip.style.height=ph+"px";
+  if(pw){const ph=Math.round(pw*85/108);pip.width=Math.round(pw*d);pip.height=Math.round(ph*d);pip.style.height=ph+"px"}
+  const cv=$("#fpv"),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h) return;
+  if(!T3.failed){T3.renderer.setSize(w,h,false);applyView(true)}
 }
 window.addEventListener("resize",()=>{sizeAll()});
 /* The bottom panel covers part of the 3D view. Shift the picture up so the
@@ -756,8 +763,14 @@ function frame(now){
   raf=requestAnimationFrame(frame);
   if(!GS||$("#game").hidden) return;
   const T=three();
+  {const pw=$("#pipWrap").clientWidth;if(pw!==frame.pw){frame.pw=pw;sizeAll()}}
   if(GS.anim){GS.anim.t=Math.max(0,Math.min(1,(now-GS.anim.start)/GS.anim.dur));if(GS.anim.t>=1){animDone()}}
   const s=snapshot(),run=GS.anim?now/90:0;
+  if(T.failed){ /* map only */
+    {const pn=$("#panel"),h=innerHeight,cover=Math.max(0,h-pn.getBoundingClientRect().top+8);if(applyView.lastCover!==cover){applyView.lastCover=cover;document.documentElement.style.setProperty("--panelH",cover+"px")}}
+    const me=s.us[GS.pos],lt=lookTarget(s),show=GS.showDest&&GS.pick&&!GS.moved;
+    GS.viewAng=Math.atan2(lt[1]-me[1],lt[0]-me[0])+GS.yaw;
+    drawPip(s,lt,me,show?GS.play.frames[Math.min(3,GS.k+1)].us[GS.pos]:null,now);return}
   /* players */
   for(const k in s.us){const m=T.P["us"+k];m.visible=k!==GS.pos;
     const face=k==="G"?[s.puck[0],s.puck[1]]:s.puck;setPlayer(m,s.us[k],face,GS.anim?run+k.length:0)}
@@ -795,7 +808,7 @@ function frame(now){
      if(dd>2.5&&off) side=df>0?"left":"right";
      if(dd>2.5&&!off&&vp.y<-1+2*(applyView.cov||0)) side="down"}
    if(ea.dataset.side!==side){ea.dataset.side=side;ea.hidden=!side;ea.innerHTML=side==="left"?"&#8592; Best spot":side==="right"?"Best spot &#8594;":"Best spot &#8595;"}}
-  const bob=GS.anim?Math.sin(now/110)*.06:0;
+  const bob=GS.anim&&!REDUCED?Math.sin(now/110)*.06:0;
   const eye=W3(me[0],me[1],EYE+bob);
   /* aim a little down at nearby targets, never too steep */
   const dist=Math.max(14,fm),drop=fm<14?EYE-.3:Math.min(EYE-0.4,EYE*12/dist)+(dist<25?1.2:0);
@@ -823,7 +836,7 @@ function drawPip(s,lt,me,tgt,now){
   /* nets */
   [-1,1].forEach(sx=>{g.strokeStyle="#d23a3a";g.lineWidth=Math.max(1.5,S*.5);g.strokeRect(X(sx>0?89:-92.2),Y(3),3.2*S,6*S)});
   /* view cone: where your eyes are pointing */
-  const ang=GS.viewAng,half=Math.atan(Math.tan(three().camera.fov*Math.PI/360)*three().camera.aspect);
+  const ang=GS.viewAng,half=T3.failed?.75:Math.atan(Math.tan(T3.camera.fov*Math.PI/360)*T3.camera.aspect);
   g.fillStyle="rgba(255,211,77,.20)";g.beginPath();g.moveTo(X(me[0]),Y(me[1]));
   for(let a=-half;a<=half+1e-6;a+=half/10){g.lineTo(X(me[0]+Math.cos(ang+a)*70),Y(me[1]+Math.sin(ang+a)*70))}g.closePath();g.fill();
   /* best spot */
